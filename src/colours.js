@@ -2,10 +2,11 @@
 const THEMES={__proto__:null,orange:['Orange','#ff5a30'],red:['Red','#f5565f'],pink:['Pink','#ff74ac'],purple:['Purple','#a585ff'],blue:['Blue','#4c9dff'],
 sky:['Sky','#52cdf6'],teal:['Teal','#22c1b1'],green:['Green','#45c964'],lime:['Lime','#b8e22c'],gold:['Gold','#ffc224'],
 wine:['Wine','#8c2444'],navy:['Navy','#243c7c'],graphite:['Graphite','#34373d'],marble:['Marble','#e5e0d6']};
+const START='blue'; // the main colour until one is picked; with it goes the first of its PAIRS
 // The second colour marks the muscles worked and the days trained. Any of these goes with any main colour; PAIRS says which suit it best, best first.
-const SECOND={__proto__:null,yellow:['Yellow','#ffe14d'],white:['White','#ffffff'],mint:['Mint','#8ff0c8'],lime:['Lime','#c8f03c'],sky:['Sky','#8fd8ff'],blue:['Blue','#2a5bff'],navy:['Navy','#14224f'],
+const SECOND={__proto__:null,yellow:['Yellow','#ffe14d'],gold:['Gold','#ffcc02'],white:['White','#ffffff'],mint:['Mint','#8ff0c8'],lime:['Lime','#c8f03c'],sky:['Sky','#8fd8ff'],blue:['Blue','#2a5bff'],navy:['Navy','#14224f'],
 purple:['Purple','#6f3ff0'],lilac:['Lilac','#cdb8ff'],pink:['Pink','#ffa3d1'],berry:['Berry','#d81b72'],red:['Red','#e5322d'],orange:['Orange','#ff8b1f'],black:['Black','#15130f']};
-const PAIRS={orange:'yellow white navy sky mint',red:'yellow white navy mint sky',pink:'yellow white navy lime purple',purple:'yellow lime white mint pink',blue:'yellow white orange lime navy',
+const PAIRS={orange:'yellow white navy sky mint',red:'yellow white navy mint sky',pink:'yellow white navy lime purple',purple:'yellow lime white mint pink',blue:'gold white yellow orange navy',
 sky:'yellow white navy berry orange',teal:'yellow white navy orange pink',green:'yellow white navy berry purple',lime:'navy berry purple blue white',gold:'red navy purple blue berry',
 wine:'yellow pink white mint sky',navy:'yellow orange white sky pink',graphite:'white yellow orange lime sky',marble:'red navy blue purple orange'};
 const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,rgbOf=h=>[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)/255));
@@ -45,7 +46,7 @@ plate:dark?n(.275,.016):n(.21,.018),'plate-ink':n(.97,.01),'plate-mute':n(.82,.0
 const LOGO={__proto__:null,white:1,black:1,second:1},logoOf=w=>LOGO[w.logo]?w.logo:contrast(mainOf(w),'#ffffff')<1.7?'black':'white';
 const LOOK='gym-machine-log-look';
 let worn={};try{worn=JSON.parse(localStorage.getItem(LOOK))||{}}catch{}
-const mainOf=w=>w.theme==='own'&&HEX.test(w.tint)?w.tint:(THEMES[w.theme]||THEMES.orange)[1];
+const mainOf=w=>w.theme==='own'&&HEX.test(w.tint)?w.tint:(THEMES[w.theme]||THEMES[START])[1];
 const secondOf=w=>w.second==='own'&&HEX.test(w.tint2)?w.tint2:SECOND[w.second]?.[1]; // undefined = the best match for the main colour
 function wear(w=worn){worn=w;
 const r=document.documentElement,t=r.dataset.theme,dark=w.mode==='dark'||w.mode!=='light'&&(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches);

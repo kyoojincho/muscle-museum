@@ -320,7 +320,7 @@ $('#all').hidden=h.length<2}
 $('#p-hid').addEventListener('close',()=>shownNow='');
 
 /* ---------- settings ---------- */
-const skin=p=>({theme:p.theme==='own'||THEMES[p.theme]?p.theme:'orange',mode:p.mode==='light'||p.mode==='dark'?p.mode:'',tint:HEX.test(p.tint)?p.tint:'',
+const skin=p=>({theme:p.theme==='own'||THEMES[p.theme]?p.theme:START,mode:p.mode==='light'||p.mode==='dark'?p.mode:'',tint:HEX.test(p.tint)?p.tint:'',
 second:p.second==='own'||SECOND[p.second]?p.second:'',tint2:HEX.test(p.tint2)?p.tint2:'',logo:LOGO[p.logo]?p.logo:''}); // second or logo '' = not chosen: what suits the main colour
 let noted=''; // the colours as last written on this phone, for the first paint next time
 function dress(){ // colours follow the account once it has loaded; until then, what this phone used last
