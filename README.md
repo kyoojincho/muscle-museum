@@ -34,6 +34,7 @@ python3 src/build.py --date 2026-12-23 --site https://kyoojincho.github.io/muscl
 | `store.claude.js` | saving in a Claude account, for the version that runs inside Claude |
 | `figures.json`, `crops.json` | the muscle drawings |
 | `guide.js` | takes the pictures in `guide/`, for How to use |
+| `logo/`, `icon.png`, `icon-round.png` | the logo: a 3D scene, its colours, and the script that makes every size in `icons/` |
 
 `python3 src/build.py --claude file.html` builds the version for Claude from the same sources.
 
@@ -48,7 +49,7 @@ node tests/app.test.js        # using the app
 node tests/web.test.js        # saving, backups, no connection, new versions
 ```
 
-People who have the app get a new version by themselves: the phone fetches it when the app is opened and shows it the next time.
+People who have the app get a new version by themselves: the phone fetches it when the app is opened and shows it the next time. The logo is the exception: an iPhone keeps the one from the day the app was added, until it is added again.
 
 ## Credits
 

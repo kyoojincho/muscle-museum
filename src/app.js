@@ -322,6 +322,7 @@ $('#p-hid').addEventListener('close',()=>shownNow='');
 /* ---------- settings ---------- */
 const skin=p=>({theme:p.theme==='own'||THEMES[p.theme]?p.theme:START,mode:p.mode==='light'||p.mode==='dark'?p.mode:'',tint:HEX.test(p.tint)?p.tint:'',
 second:p.second==='own'||SECOND[p.second]?p.second:'',tint2:HEX.test(p.tint2)?p.tint2:'',logo:LOGO[p.logo]?p.logo:''}); // second or logo '' = not chosen: what suits the main colour
+const chosen=p=>({...skin(p),theme:p.theme==='own'||THEMES[p.theme]?p.theme:''}); // for a backup: a main colour that was never picked stays open, and the one the app starts with stays if it was picked
 let noted=''; // the colours as last written on this phone, for the first paint next time
 function dress(){ // colours follow the account once it has loaded; until then, what this phone used last
 if(!ready.prefs&&state!=='local'&&!prefs.theme&&prefs.mode===undefined)return;
@@ -362,7 +363,7 @@ const pack=()=>JSON.stringify({app:APP,v:1,made:today(),prefs,days});
 function unpack(text){ // what a backup holds, checked piece by piece; nothing if it isn't one. lost = exercises that make no sense
 let b;try{b=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))}catch{}
 if(b?.app!==APP)return;
-const p=Object(b.prefs),r={p:skin(p),hidden:Object(p.hidden),list:[],lost:0};
+const p=Object(b.prefs),r={p:chosen(p),hidden:Object(p.hidden),list:[],lost:0};
 if(fits('body',p.lb))r.p.lb=+p.lb;if(p.sex==='m'||p.sex==='f')r.p.sex=p.sex;if([0,1,2].includes(p.exp))r.p.exp=p.exp;
 for(const[d,list]of Object.entries(Object(b.days)))for(const e of Array.isArray(list)?list:[]){
 if(!DATE.test(d)||ymd(at(d))!==d||!good(e)||!e.v.every((x,i)=>fits(BY[e.m].f[i],x))){r.lost++;continue}
@@ -373,7 +374,7 @@ const b=unpack(text);if(!b)return false;
 const todo=[],back=[],on=new Set,was=x=>x?1:0;let set=false; // back = the way things were
 for(const q of b.list){const old=(days[q.d]||[]).find(e=>e.id===q.id);if(old&&[old.m,old.t,...old.v].join()===[q.e.m,q.e.t,...q.e.v].join())continue;
 todo.push(q);back.push({d:q.d,id:q.id,...old&&{e:old}});on.add(q.d)}
-const now={...prefs,...skin(prefs)},p=Object.keys(b.p).filter(k=>(now[k]??'')!==b.p[k]);
+const now={...prefs,...chosen(prefs)},p=Object.keys(b.p).filter(k=>(now[k]??'')!==b.p[k]);
 if(p.length){set=true;todo.push({p:Object.fromEntries(p.map(k=>[k,b.p[k]]))});back.push({p:Object.fromEntries(p.map(k=>[k,prefs[k]??'']))})}
 for(const{id}of M)if(was(b.hidden[id])!==was(prefs.hidden[id])){set=true;todo.push({h:id,on:was(b.hidden[id])});back.push({h:id,on:was(prefs.hidden[id])})}
 shut();const lost=b.lost?` ${plural(b.lost,'exercise')} couldn’t be read.`:'';
