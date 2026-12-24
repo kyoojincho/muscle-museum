@@ -477,5 +477,5 @@ if(!d.km){const swap=v=>v.map((x,i)=>i===2&&num(x)>0?typed(num(x)*MILE):x); // p
 if(S.v.treadmill)S.v.treadmill=swap(S.v.treadmill);if(S.open?.m==='treadmill')S.open={...S.open,v:swap(S.open.v)}}
 build0();draw();connect()}
 /*[claude]*/window.claude?.hot?.snapshot?.(()=>({...S}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});/*[/]*//*[web]*/start({});/*[/]*/
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});/*[/]*//*[web]*/start({});if(brandNew())guide(true);/*[/]*/
 }

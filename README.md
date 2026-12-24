@@ -6,11 +6,11 @@ A workout tracker for gym machines, made for a phone. Pick a machine, set the po
 
 ## Put it on your phone
 
-**iPhone:** open the address in Safari, tap Share (if you don't see it, tap the three dots first), then Add to Home Screen, then Add.
+**iPhone:** open the address in Safari, tap Share (if you don't see it, tap the three dots first), then Add to Home Screen. Leave Open as Web App on and tap Add. It needs iOS 16.2 or later.
 
 **Android:** open the address in Chrome and tap Add it, or choose Add to Home screen in the menu.
 
-After the first visit it also works without a connection.
+After the first visit it also works without a connection. A short guide opens the first time; later it is in Settings, How to use.
 
 ## Your log stays with you
 
@@ -33,8 +33,11 @@ python3 src/build.py --date 2026-12-23 --site https://kyoojincho.github.io/muscl
 | `store.web.js`, `web.js`, `sw.js` | saving on the phone, the Home Screen, working without a connection |
 | `store.claude.js` | saving in a Claude account, for the version that runs inside Claude |
 | `figures.json`, `crops.json` | the muscle drawings |
+| `guide.js` | takes the pictures in `guide/`, for How to use |
 
 `python3 src/build.py --claude file.html` builds the version for Claude from the same sources.
+
+The pictures in the guide are taken from the app itself, with made-up workouts. When the look of the app changes, build it, run `node src/guide.js`, and build it again.
 
 The checks need [Node](https://nodejs.org) and [Playwright](https://playwright.dev):
 

@@ -73,7 +73,7 @@ else:
     out = Path(args.out)
     (out / 'index.html').write_text(page)
     (out / 'manifest.webmanifest').write_text((HERE / 'manifest.webmanifest').read_text())
-    files = ['./', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png']
+    files = ['./', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', *(f'guide/{n}-{mode}.webp' for n in range(1, 6) for mode in ('dark', 'light'))]
     mark = hashlib.sha256()
     for f in files:
         mark.update((out / ('index.html' if f == './' else f)).read_bytes())
