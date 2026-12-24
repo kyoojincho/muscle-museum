@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muscle Museum</title>
+<!--[claude]-->
+<meta name="claude:search" content="Muscle Museum is a workout tracker for gym machines, made for a phone. Each of 44 machines shows its pounds, sets and reps, or minutes, incline and km, right in the list; tap a number to pick it on a scroll wheel. Each exercise remembers the numbers last saved and has a picture of the muscles it works. It shows calories burned and estimated muscle gained, a two-week calendar, and statistics for the week, month and year, with reps, minutes and distance for each exercise. Machines can be hidden and the colours changed. Also called a gym log, exercise log or fitness tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<!--[/]--><!--[web]-->
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="description" content="A gym log for your phone: calories burned and estimated muscle gained on 44 machines. Your log stays on your phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muscle Museum">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Muscle Museum">
+<meta property="og:description" content="A gym log for your phone. Open it in Safari, then add it to your Home Screen.">
+<meta property="og:image" content="@@SITE@@icons/icon-512.png">
+<!--[/]-->
+<script id="colours">
+@@COLOURS@@
+</script>
+<style>
+/*[web]*/@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 112%;font-display:swap}
+/*[/]*/:root{--w:340px;--bar:62px}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%;overflow-anchor:none}
+html:has(dialog[open]){overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-block:env(safe-area-inset-top,0px) calc(var(--bar) + 96px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;z-index:3;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--field)} /* behind the clock and the battery, if the page reaches up to them */
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input{-webkit-appearance:none;appearance:none;border-radius:0}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h2{font-size:22px;font-weight:800}
+h3{font-size:17px;font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[tabindex="-1"]:focus-visible,html:not(.keyed) .wheel{outline:0} /* titles never, wheels only when a keyboard is in use */
+[hidden]{display:none!important}
+.band{padding-inline:max(14px,calc(50% - var(--w)))}
+.cta{display:block;width:100%;min-height:52px;border-radius:10px;background:var(--go);color:var(--go-ink);font-weight:750;font-size:17px}
+
+/* the logo */
+.logo{display:block;flex:none;width:39px;height:39px;fill:var(--logo)}
+/* the coloured band at the top of every tab */
+header{background:var(--field);color:var(--on);padding-block:6px 14px}
+header :focus-visible{outline-color:var(--on)}
+.top{display:flex;align-items:center;min-height:52px;margin-inline:-10px 0}
+.top.plain{margin-inline:0}
+.top h1{font-size:clamp(23px,7.2vw,28px);font-weight:800;font-stretch:108%;white-space:nowrap}
+.top .ttl h1{line-height:1.08}
+.top span{display:block;font-size:15px;font-weight:600;line-height:1.15;white-space:nowrap}
+.top .logo{margin-inline-start:auto}
+.ar{width:44px;height:50px;display:grid;place-items:center;flex:none}
+.ar:disabled{opacity:.3;cursor:default}
+.ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-block:2px 12px}
+.sum p{line-height:1.15;font-size:16px;font-weight:550}
+.sum p+p{margin-top:12px}
+.sum b{display:block;font-weight:800;font-stretch:112%;font-size:clamp(40px,12.6vw,64px);line-height:.95;letter-spacing:-.03em}
+.sum b small{font-size:.5em;letter-spacing:0;margin-inline-start:.12em}
+.sum.three b{font-size:clamp(33px,10vw,50px)}
+.map{display:flex;gap:4px;--flesh:var(--fig);--tone:var(--mus)}
+.map svg{height:clamp(140px,40vw,190px);width:auto;display:block}
+.map path{transition:fill .5s}
+/* the calendar: two weeks, Monday to Sunday */
+#wd,#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#wd{font-size:13px;font-weight:600;line-height:18px;text-align:center;margin-bottom:3px}
+.day{position:relative;display:grid;place-items:center;height:44px;border-radius:9px;background:var(--cell);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.day.lit{background:var(--pin);color:var(--pen)}
+.day:disabled{background:none;box-shadow:inset 0 0 0 1.5px var(--cell);font-weight:600;cursor:default}
+.day[aria-current]::after{content:"";position:absolute;inset:auto 0 6px;margin:auto;width:14px;height:3px;border-radius:2px;background:currentColor}
+.day[aria-pressed=true]{box-shadow:0 0 0 2px var(--field),0 0 0 4.5px var(--on)}
+#was{font-size:15px;font-weight:550}
+#note{padding-block:10px;background:var(--on);color:var(--flip);font-size:14px}
+
+/* choices side by side */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--well);border-radius:10px;padding:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label,.seg button{display:grid;place-items:center;text-align:center;min-height:44px;border-radius:7px;line-height:1.15;cursor:pointer;padding-inline:4px;font-weight:650;font-size:15px}
+.seg input:checked+label,.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+header .seg{background:var(--cell);margin-block:2px 14px}
+header .seg button[aria-pressed=true]{background:var(--on);color:var(--flip)}
+
+/* what is logged: a stack of plates */
+.ask{display:flex;align-items:center;gap:12px;margin-top:14px;padding:8px 8px 8px 14px;border-radius:10px;background:var(--well);font-size:15px;line-height:1.3}
+.ask span{flex:1}
+.ask button{flex:none;min-height:44px;padding-inline:14px;border-radius:8px;background:var(--go);color:var(--go-ink);font-weight:700}
+#log{padding-top:16px}
+#log .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+#log .row button{flex:none;min-height:44px;font-weight:650;font-size:15px}
+#log .none{color:var(--mute)}
+.stack{position:relative;padding-top:8px;background:linear-gradient(90deg,#0000 calc(22% - 3px),var(--tone) 0 calc(22% + 3px),#0000 0 calc(78% - 3px),var(--tone) 0 calc(78% + 3px),#0000 0)}
+.stack>li{margin-bottom:3px}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 16px;width:100%;min-height:60px;padding:9px 14px;border-radius:6px;background:var(--plate);color:var(--plate-ink);text-align:start;box-shadow:inset 0 1px 0 #ffffff24}
+.plate:focus-visible{outline-color:var(--plate-ink);outline-offset:-5px}
+.plate .n{font-weight:700;font-size:17px;line-height:1.2}
+.plate .s{display:block;font-weight:400;font-size:14px;color:var(--plate-mute)}
+.plate .v{text-align:end;font-size:13px;line-height:1.15;color:var(--plate-mute)}
+.plate .v b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--plate-ink)}
+.edges{cursor:pointer}
+.edges i{display:block;height:9px;margin-bottom:3px;border-radius:4px;background:var(--plate);box-shadow:inset 0 1px 0 #ffffff24}
+@keyframes drop{from{transform:translateY(-18px);opacity:0}}
+.plate.new{animation:drop .32s cubic-bezier(.3,1.4,.5,1)}
+
+/* the machines, with their numbers in the list */
+#nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:flex;gap:6px;overflow-x:auto;padding-block:10px 8px;margin-top:8px;background:var(--bg);scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:none;min-height:44px;padding-inline:15px;border-radius:8px;background:var(--well);font-weight:650;font-size:15px}
+#nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nav .past{background:var(--go);color:var(--go-ink);font-weight:750}
+#list section{padding-top:14px}
+#list .gone{padding-top:14px;color:var(--mute)}
+#list .gone button{min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.m{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px 12px;padding-block:14px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.pic{width:76px;height:84px;border-radius:10px;overflow:hidden;background:var(--bg);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.pic svg{width:100%;height:84px;display:block;background:var(--well)}
+.name{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.hide{flex:none;color:var(--mute);font-size:15px;font-weight:550;min-width:52px;min-height:44px;margin-block:-10px;text-align:end}
+.mu{color:var(--mute);font-size:15px;line-height:1.3}
+.mu b{color:var(--ink);font-weight:600}
+.out{font-size:15px;line-height:1.3;margin-top:5px;font-weight:550}
+.out b{font-weight:800;font-variant-numeric:tabular-nums}
+.out svg{width:15px;height:15px;margin:0 5px -2px 0;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.last{margin-top:2px;font-size:14px;line-height:1.3;color:var(--mute)}
+.last:empty{display:none}
+.in{grid-column:1/-1;display:grid;gap:6px;grid-template-columns:2.2fr 1fr 1fr 1.25fr}
+.in.two{grid-template-columns:2fr 2fr 1.2fr}
+.box{position:relative;height:58px;border-radius:10px;background:var(--well);overflow:hidden}
+.num{display:grid;align-content:center;gap:1px;width:100%;height:100%;border-radius:10px;text-align:center;font-size:13px;line-height:1.1;color:var(--mute)}
+.num b{font-size:23px;line-height:28px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
+.num.long b{font-size:18px}
+.num.none b{color:var(--mute);font-weight:500}
+.num span{white-space:nowrap}
+.num:active{background:var(--line)}
+.num:focus-visible{outline-offset:-3px}
+.st .num b{padding-inline:42px}
+.st .num.long b{padding-inline:32px}
+.st [data-a=step]{position:absolute;z-index:1;inset-block:0;width:42px;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.st [data-a=step]:active{background:var(--line)}
+.st [data-n="-1"]{left:0}
+.st [data-n="1"]{right:0}
+.st [data-a=step]:focus-visible{outline-offset:-3px}
+.st svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;stroke-linecap:round;pointer-events:none}
+.add{border-radius:10px;background:var(--well);color:var(--mute);font-weight:750;font-size:17px}
+.add.ready{background:var(--go);color:var(--go-ink)}
+@media(max-width:374px){.st .num b{padding-inline:32px}.st .num.long b{padding-inline:24px}.st [data-a=step]{width:36px}.num b{font-size:20px}.num.long b{font-size:16px}.num span{letter-spacing:-.01em}}
+
+/* statistics */
+#tot section{padding-top:22px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:8px;line-height:1.3}
+.pick b{font-weight:800}
+.pick button{flex:none;min-height:44px;padding-inline:14px;border-radius:8px;background:var(--well);font-weight:650;font-size:15px}
+.plot{position:relative;height:168px;margin:14px 0 30px 42px}
+.tick{position:absolute;inset-inline:0;border-top:1px solid var(--line)}
+.tick span{position:absolute;right:calc(100% + 8px);top:-9px;font-size:13px;line-height:18px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));touch-action:pan-y}
+.b{position:relative;touch-action:pan-y}
+.b i{position:absolute;inset:auto 1px 0;margin-inline:auto;max-width:24px;min-height:2px;border-radius:4px 4px 0 0;background:var(--hot)}
+.picked .b i{background:var(--warm)}
+.picked .b[aria-pressed=true] i{background:var(--hot)}
+.b span{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:7px;font-size:13px;line-height:1.2;white-space:nowrap;color:var(--mute)}
+.b[aria-pressed=true] span{color:var(--ink);font-weight:750}
+.b:disabled{cursor:default}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 0 10px 8px;text-align:end;border-bottom:1px solid var(--line);vertical-align:top;font-weight:550;white-space:nowrap}
+th:first-child{text-align:start;padding-inline-start:0;white-space:normal}
+thead th{padding-block:2px 6px;font-size:14px;font-weight:550;color:var(--mute)}
+tbody th{font-weight:700;line-height:1.25}
+tbody small{display:block;font-size:14px;font-weight:450;color:var(--mute)}
+tbody small b{font-weight:600;color:var(--ink)}
+@media(max-width:374px){tbody small span{display:none}}
+tfoot :is(th,td){border:0;font-weight:800}
+.area{margin-top:8px}
+.area li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:34px}
+.area i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--hot);min-width:2px}
+.area b{font-weight:700;font-variant-numeric:tabular-nums}
+.small{color:var(--mute);font-size:15px;margin-top:4px}
+.blank{padding-top:26px}
+.blank p{color:var(--mute);margin-block:6px 16px;max-width:44ch}
+
+/* hidden exercises */
+#hid{padding:4px 18px 0}
+#hid li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.show{min-height:48px;padding-inline:18px;border-radius:10px;background:var(--go);color:var(--go-ink);font-weight:750;font-size:16px}
+#hid li:last-child{border:0}
+
+/* settings: groups of rows, each showing what is picked; a tap opens that one choice */
+#t-set section{padding-top:28px}
+.card{margin-top:12px;border-radius:14px;background:var(--well);overflow:hidden}
+.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 16px;text-align:start;font-size:17px;font-weight:600}
+.opt::after{content:"";flex:none;width:9px;height:9px;margin-inline-end:3px;border:solid var(--mute);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.opt:not(:has(.val))::after{margin-inline-start:auto}
+.opt:active{background:var(--line)}
+.opt:focus-visible{outline-offset:-4px;border-radius:14px}
+.card>*+*{border-top:1px solid var(--line)}
+.card>[hidden]+*{border-top:0}
+/*[claude]*/claude-share:not([hidden]){display:block}/*[/]*/
+.opt .val{display:flex;align-items:center;gap:10px;margin-inline-start:auto;font-size:16px;font-weight:500;color:var(--mute);white-space:nowrap}
+.val i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--field);box-shadow:inset 0 0 0 1px #8886}
+.val i::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #8884}
+#v-skin i{background:var(--c)}
+:is(#v-skin,#v-logo) i::before{display:none}
+.val .logo{width:21px;height:21px}
+.why{margin-top:10px;padding-inline:2px;font-size:15px;color:var(--mute);max-width:60ch}
+/* the sheet for one colour: what it will look like, then the choices */
+#try{position:sticky;top:58px;z-index:1;padding:0 18px 12px;background:var(--bg)}
+#try>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:var(--field);color:var(--on)}
+#try .map svg{height:96px}
+#try .day{width:44px;height:40px}
+#try .days{display:grid;grid-template-columns:repeat(3,44px);gap:5px}
+.pad{padding:4px 18px calc(24px + env(safe-area-inset-bottom,0px))}
+.skins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 4px;margin-top:12px}
+.skins input{position:absolute;opacity:0;pointer-events:none}
+.skins label{display:grid;justify-items:center;align-content:start;gap:8px;font-size:14px;font-weight:600;line-height:1.15;text-align:center;cursor:pointer}
+.hint{font-size:15px;color:var(--mute);max-width:60ch}
+.skins+.hint{margin-top:20px}
+.skins i{width:50px;height:50px;border-radius:14px;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #8886}
+[name=second]+label i{background:var(--field)}
+[name=second]+label i::before{content:"";grid-area:1/1;width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #8884}
+.skins svg{grid-area:1/1;position:relative;width:24px;height:24px;fill:none;stroke:var(--k,#fff);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.skins input:checked+label i{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.skins input:checked+label svg{opacity:1}
+.skins input:focus-visible+label{outline:3px solid var(--ink);outline-offset:6px;border-radius:6px}
+.marks{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.marks i{width:100%;height:68px;background:var(--field)}
+.marks svg{width:39px;height:39px;fill:var(--c);stroke:none;opacity:1}
+#logo-white+label{--c:#fff}
+#logo-black+label{--c:var(--black)}
+#logo-second+label{--c:var(--pin)}
+.own{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;min-height:60px;padding:6px 6px 6px 14px;border-radius:10px;background:var(--well);font-weight:600;cursor:pointer}
+.own input{width:84px;height:48px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+.own input::-webkit-color-swatch-wrapper{padding:0}
+.own input::-webkit-color-swatch{border:1px solid #8886;border-radius:8px}
+@media(max-width:374px){.pad{padding-inline:12px}.skins{column-gap:0}}
+/* back up and restore */
+.pad .cta+.cta{margin-top:10px}
+.cta.quiet{background:var(--well);color:var(--ink)}
+.sub+.pad{padding-top:16px}
+.pick-file{position:relative;display:grid;place-items:center}
+.pick-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick-file:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.pad .say{margin-top:12px;font-size:15px;font-weight:650}
+.pad .say:empty{display:none}
+.pad textarea{display:block;width:100%;height:96px;margin-bottom:10px;padding:12px 14px;border:0;border-radius:10px;resize:none;background:var(--well);color:var(--ink);font:inherit}
+.steps{counter-reset:n}
+.steps li{counter-increment:n;position:relative;min-height:32px;margin-top:14px;padding:4px 0 0 46px;line-height:1.4}
+.steps li::before{content:counter(n);position:absolute;inset:0 auto auto 0;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;line-height:32px;font-weight:750}
+.steps svg{width:22px;height:22px;margin:-4px 0 0 3px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps+.hint{margin-top:20px}
+/* a short list to pick from */
+.opts button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding-inline:16px;text-align:start;font-size:17px;font-weight:600}
+.opts button:active{background:var(--line)}
+.opts button:focus-visible{outline-offset:-4px;border-radius:14px}
+.opts svg{width:22px;height:22px;fill:none;stroke:var(--hot);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.opts [aria-pressed=true] svg{visibility:visible}
+/* how the numbers are worked out */
+#p-how h3{margin-block:16px 0}
+#p-how :is(p,ul){margin-top:8px;max-width:66ch}
+#p-how li{padding-inline-start:16px;position:relative;margin-top:7px}
+#p-how li::before{content:"";position:absolute;inset:.62em auto auto 2px;width:6px;height:6px;background:var(--hot);border-radius:1px}
+#p-how a{color:inherit;text-underline-offset:3px}
+main a{color:inherit;text-underline-offset:3px}
+footer{padding-top:34px;text-align:center}
+.about{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-stretch:108%;letter-spacing:-.01em}
+.about b{font-weight:800}
+.about .logo{width:52px;height:52px;padding:10px;border-radius:12px;background:var(--field)}
+footer p{margin-top:10px;font-size:14px;color:var(--mute)}
+
+/* sheets that come up from the bottom */
+dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,560px);max-width:none;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:0;border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+dialog[open]{animation:rise .22s ease-out}
+.head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 6px 4px 18px;background:var(--bg)}
+.head h2{outline:0}
+.x{width:48px;height:48px;flex:none;display:grid;place-items:center}
+.done{flex:none;min-height:44px;margin-inline-end:10px;padding-inline:18px;border-radius:22px;background:var(--go);color:var(--go-ink);font-weight:750;font-size:16px}
+.sub{padding-inline:18px;font-size:15px;line-height:1.35;color:var(--mute)}
+.x svg{width:22px;height:22px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-inline:18px;border-radius:14px;overflow:hidden}
+.both figure{background:var(--well)}
+.both figcaption{padding:8px 0 10px;text-align:center;font-size:15px;font-weight:650}
+.both svg{display:block;width:auto;height:auto;max-width:100%;max-height:min(320px,42vh);margin-inline:auto}
+.facts{padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.facts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 10px;padding-block:9px;border-bottom:1px solid var(--line)}
+.facts i{width:18px;height:18px;border-radius:5px;margin-top:2px;background:var(--c)}
+.facts li p{color:var(--mute);line-height:1.35}
+.facts li b{color:var(--ink);font-weight:750}
+.facts ul+h3{margin-top:18px}
+.facts>p{margin-top:12px}
+@media(min-width:700px){dialog{inset:0;margin:auto;border-radius:18px;height:fit-content}}
+
+/* the wheels: one for each number, five lines high (three on a short screen). A line is 44px, as LINE in the script */
+.wheels{--side:88px;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:12px 18px 0;padding-inline:8px;border-radius:16px;background:var(--well);overflow:hidden}
+.wheels::before{content:"";position:absolute;inset:auto 8px calc(var(--side) + 8px);height:44px;border-radius:10px;background:var(--line)}
+.wheels::after{content:"";position:absolute;inset:auto 0 0;height:calc(2*var(--side) + 60px);pointer-events:none;background:linear-gradient(var(--well) 6px,#0000 calc(var(--side) + 2px),#0000 calc(var(--side) + 58px),var(--well) calc(100% - 6px))}
+.wheels span{display:block;padding:12px 2px 4px;text-align:center;font-size:14px;line-height:18px;font-weight:600;color:var(--mute)}
+.wheel{position:relative;height:calc(2*var(--side) + 44px);margin-block:4px 8px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;cursor:ns-resize;border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wheel::-webkit-scrollbar{display:none}
+.wheel::before,.wheel::after{content:"";display:block;height:var(--side)}
+.wheel b{display:block;height:44px;line-height:44px;scroll-snap-align:center;text-align:center;font-size:23px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.wheel .on{font-size:30px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.wheel .l{font-size:20px}
+.wheel:focus-visible{outline-offset:-3px}
+@media(max-height:620px){.wheels{--side:44px}}
+/* the same numbers typed instead. The sheet moves to the top, clear of the number keys */
+.boxes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:12px 18px 0}
+.boxes label{position:relative;display:block;height:76px;border-radius:14px;background:var(--well);cursor:text}
+.boxes input{display:block;width:100%;height:100%;border:0;border-radius:14px;background:none;text-align:center;padding:6px 4px 26px;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.boxes input:focus-visible{outline-offset:-3px}
+.boxes span{position:absolute;inset:auto 0 10px;text-align:center;font-size:14px;line-height:1.1;color:var(--mute);pointer-events:none}
+#dial .out{margin-top:14px;padding-inline:18px;text-align:center;font-size:17px;min-height:22px}
+#dial .say{padding:3px 18px 0;text-align:center;font-size:14px;line-height:1.35;min-height:41px;color:var(--mute)}
+#dial .say.bad{color:var(--ink);font-weight:650}
+#dial.you .out{display:none}
+#dial.you .say{padding-top:12px}
+.foot{position:sticky;bottom:0;padding:6px 18px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.foot .cta{min-height:56px;font-size:18px;background:var(--well);color:var(--mute)}
+.foot .cta.ready{background:var(--go);color:var(--go-ink)}
+.foot div{display:flex;justify-content:center;gap:28px;margin-top:2px}
+.foot div button{min-height:48px;padding-inline:12px;font-size:15px;font-weight:650}
+@media(max-width:699px){dialog.typing{inset:0 0 auto;padding-top:env(safe-area-inset-top,0px);border-radius:0 0 18px 18px}}
+
+/* the buttons at the bottom */
+.tabs{position:fixed;z-index:3;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:calc(var(--bar) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line)}
+.tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:600;line-height:1.1;color:var(--mute)}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs [aria-current]{color:var(--ink);font-weight:750}
+.tabs [aria-current]::before{content:"";position:absolute;inset:-1px 28% auto;height:4px;border-radius:0 0 4px 4px;background:var(--hot)}
+.tabs :focus-visible{outline-offset:-4px}
+#toast{position:fixed;z-index:4;inset:auto max(12px,calc(50% - 280px)) calc(var(--bar) + 10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;min-height:56px;padding-inline:16px 6px;border-radius:10px;background:var(--on);color:var(--flip);font-size:15px;line-height:1.3;box-shadow:0 0 0 1px #8887,0 6px 24px #0006}
+#toast span{flex:1;padding-block:8px}
+#toast button{flex:none;min-height:44px;padding-inline:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#toast :focus-visible{outline-color:currentColor}
+@media(min-width:1040px){:root{--w:500px}#list ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,dialog[open]{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+@@DEFS@@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="mm" d="M4.4 2h9.8a2.4 2.4 0 0 1 2.4 2.4v2.5a0.5 0.5 0 0 1 -0.5 0.5h-13.6a0.5 0.5 0 0 1 -0.5 -0.5v-2.5a2.4 2.4 0 0 1 2.4 -2.4zM2.5 9.6h13.6a0.5 0.5 0 0 1 0.5 0.5v2.5a2.4 2.4 0 0 1 -2.4 2.4h-9.8a2.4 2.4 0 0 1 -2.4 -2.4v-2.5a0.5 0.5 0 0 1 0.5 -0.5zM4.4 33h9.8a2.4 2.4 0 0 1 2.4 2.4v2.5a0.5 0.5 0 0 1 -0.5 0.5h-13.6a0.5 0.5 0 0 1 -0.5 -0.5v-2.5a2.4 2.4 0 0 1 2.4 -2.4zM2.5 40.6h13.6a0.5 0.5 0 0 1 0.5 0.5v2.5a2.4 2.4 0 0 1 -2.4 2.4h-9.8a2.4 2.4 0 0 1 -2.4 -2.4v-2.5a0.5 0.5 0 0 1 0.5 -0.5zM6.6 14.5h5.4v19h-5.4zM33.8 2h9.8a2.4 2.4 0 0 1 2.4 2.4v2.5a0.5 0.5 0 0 1 -0.5 0.5h-13.6a0.5 0.5 0 0 1 -0.5 -0.5v-2.5a2.4 2.4 0 0 1 2.4 -2.4zM31.9 9.6h13.6a0.5 0.5 0 0 1 0.5 0.5v2.5a2.4 2.4 0 0 1 -2.4 2.4h-9.8a2.4 2.4 0 0 1 -2.4 -2.4v-2.5a0.5 0.5 0 0 1 0.5 -0.5zM33.8 33h9.8a2.4 2.4 0 0 1 2.4 2.4v2.5a0.5 0.5 0 0 1 -0.5 0.5h-13.6a0.5 0.5 0 0 1 -0.5 -0.5v-2.5a2.4 2.4 0 0 1 2.4 -2.4zM31.9 40.6h13.6a0.5 0.5 0 0 1 0.5 0.5v2.5a2.4 2.4 0 0 1 -2.4 2.4h-9.8a2.4 2.4 0 0 1 -2.4 -2.4v-2.5a0.5 0.5 0 0 1 0.5 -0.5zM36 14.5h5.4v19h-5.4zM16.87 10.2L24 23.5L31.13 10.2L38 15.66H35.34L24 38.4L12.66 15.66H10z"/></defs></svg>
+
+<p id="note" class="band" role="status" hidden></p>
+
+<div id="t-log">
+<header class="band">
+<div class="top">
+<button class="ar" id="prev" aria-label="Day before"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="ttl"><h1 id="day">Today</h1><span id="date"></span></div>
+<button class="ar" id="next" aria-label="Day after"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<svg class="logo" viewBox="2 2 44 44" role="img" aria-label="Muscle Museum"><use href="#mm"/></svg>
+</div>
+<div class="sum">
+<div><p><b id="cal">–</b>calories burned</p><p><b id="mus">–</b>estimated muscle gain</p></div>
+<div class="map" role="img"></div>
+</div>
+<div id="wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div id="week" role="group" aria-label="Pick a day"></div>
+</header>
+<main class="band">
+<!--[web]--><p class="ask" id="home" hidden><span></span><button data-a="home" data-k="home"></button></p>
+<!--[/]--><p class="ask" id="ask" hidden><span>Calories are for a 170 lb person until you set your weight.</span><button data-a="weigh">Set weight</button></p>
+<section id="log"></section>
+<nav aria-label="Kind of machine" id="nav"></nav>
+<div id="list"></div>
+</main>
+</div>
+
+<div id="t-tot" hidden>
+<header class="band">
+<div class="top">
+<button class="ar" id="older"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="ttl"><h1 id="per"></h1><span id="span"></span></div>
+<button class="ar" id="newer"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<svg class="logo" viewBox="2 2 44 44" role="img" aria-label="Muscle Museum"><use href="#mm"/></svg>
+</div>
+<div class="seg" id="pers" role="group" aria-label="Statistics for a">
+<button data-a="per" data-p="week">Week</button><button data-a="per" data-p="month">Month</button><button data-a="per" data-p="year">Year</button></div>
+<div class="sum three">
+<div><p><b id="tk"></b>calories burned</p><p><b id="tg"></b>estimated muscle gain</p><p><b id="ts"></b>sets done</p></div>
+<div class="map" role="img"></div>
+</div>
+<p id="was"></p>
+</header>
+<main class="band" id="tot"></main>
+</div>
+
+<div id="t-set" hidden>
+<header class="band"><div class="top plain"><h1>Settings</h1><svg class="logo" viewBox="2 2 44 44" role="img" aria-label="Muscle Museum"><use href="#mm"/></svg></div></header>
+<main class="band">
+<section><h2>Colours</h2><div class="card">
+<button class="opt" data-a="pick" data-k="skin">Main<span class="val" id="v-skin"></span></button>
+<button class="opt" data-a="pick" data-k="second">Secondary<span class="val" id="v-second"></span></button>
+<button class="opt" data-a="pick" data-k="logo">Logo<span class="val" id="v-logo"></span></button>
+<button class="opt" data-a="pick" data-k="mode">Background<span class="val" id="v-mode"></span></button></div></section>
+<section><h2>About you</h2><div class="card">
+<button class="opt" data-a="weigh">Body weight<span class="val" id="v-lb"></span></button>
+<button class="opt" data-a="pick" data-k="sex">Sex<span class="val" id="v-sex"></span></button>
+<button class="opt" data-a="pick" data-k="exp">Years lifting<span class="val" id="v-exp"></span></button></div>
+<p class="why">Used for your calories and muscle estimate.</p></section>
+<section><h2>Your log</h2><div class="card">
+<button class="opt" data-a="pick" data-k="hid">Hidden exercises<span class="val" id="v-hid"></span></button>
+<button class="opt" data-a="pick" data-k="save">Back up<!--[web]--><span class="val" id="v-save"></span><!--[/]--></button>
+<button class="opt" data-a="pick" data-k="load">Restore</button></div>
+<p class="why"><!--[claude]-->Kept in your Claude account. A backup can move it to another copy of this app.<!--[/]--><!--[web]-->Kept on this phone only. A backup brings it back if you lose the phone or delete the app.<!--[/]--></p></section>
+<section><h2>More</h2><div class="card">
+<!--[claude]--><claude-share hidden><button class="opt">Share this app</button></claude-share><!--[/]--><!--[web]--><button class="opt" id="opt-home" data-a="home" data-k="home" hidden>Add to Home Screen</button>
+<button class="opt" data-a="share">Share this app</button><!--[/]-->
+<button class="opt" data-a="pick" data-k="how">How the numbers are worked out</button></div></section>
+<footer><div class="about"><svg class="logo" viewBox="2 2 44 44" aria-hidden="true"><use href="#mm"/></svg><b>Muscle Museum</b></div><p>Muscle drawings adapted from <a href="https://github.com/Jsplice/MuscleMap">MuscleMap</a>, used under the MIT licence.</p><!--[web]--><p>Updated @@DATE@@</p><!--[/]--></footer>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Parts of the app">
+<button data-a="tab" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500v5M7 6v12M17 6v12M20.500 9.500v5M7 12h10"/></svg>Log</button>
+<button data-a="tab" data-t="tot"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M5 19v-5M12 19V5M19 19v-9"/></svg>Statistics</button>
+<button data-a="tab" data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M19 7h2M3 17h2M12 17h9"/><circle cx="15.500" cy="7" r="3"/><circle cx="8.500" cy="17" r="3"/></svg>Settings</button>
+</nav>
+<dialog id="sheet" aria-labelledby="s-name"></dialog>
+<dialog id="dial" aria-labelledby="d-name"></dialog>
+<dialog id="menu" aria-labelledby="n-name"></dialog>
+<dialog id="p-skin" aria-labelledby="l-skin"><div class="head"><h2 id="l-skin" tabindex="-1">Main colour</h2><button class="done" data-a="shut">Done</button></div>
+<div id="try" aria-hidden="true"><div><div class="map"></div><div class="days"><span class="day lit">8</span><span class="day">9</span><span class="day lit">10</span><span class="day">11</span><span class="day lit">12</span><span class="day">13</span></div></div></div>
+<div class="pad"><div class="skins" id="skins" role="radiogroup" aria-labelledby="l-skin"></div>
+<label class="own" id="own" hidden>Tap to pick your colour<input type="color" id="tint"></label></div></dialog>
+<dialog id="p-second" aria-labelledby="l-second"><div class="head"><h2 id="l-second" tabindex="-1">Secondary colour</h2><button class="done" data-a="shut">Done</button></div>
+<div class="pad" role="radiogroup" aria-labelledby="l-second"><p class="hint">Marks the muscles you worked and the days you trained. <span id="auto"></span></p>
+<p class="hint" id="goes" style="margin-top:14px"></p><div class="skins" id="best"></div>
+<p class="hint">More colours</p><div class="skins" id="rest"></div>
+<label class="own" id="own2" hidden>Tap to pick your secondary colour<input type="color" id="tint2"></label></div></dialog>
+<dialog id="p-logo" aria-labelledby="l-logo"><div class="head"><h2 id="l-logo" tabindex="-1">Logo colour</h2><button class="done" data-a="shut">Done</button></div>
+<div class="pad"><div class="skins marks" role="radiogroup" aria-labelledby="l-logo">
+<div><input type="radio" name="logo" id="logo-white" value="white"><label for="logo-white"><i><svg class="logo" viewBox="2 2 44 44" aria-hidden="true"><use href="#mm"/></svg></i>White</label></div>
+<div><input type="radio" name="logo" id="logo-black" value="black"><label for="logo-black"><i><svg class="logo" viewBox="2 2 44 44" aria-hidden="true"><use href="#mm"/></svg></i>Black</label></div>
+<div><input type="radio" name="logo" id="logo-second" value="second"><label for="logo-second"><i><svg class="logo" viewBox="2 2 44 44" aria-hidden="true"><use href="#mm"/></svg></i>Secondary</label></div></div></div></dialog>
+<dialog id="p-hid" aria-labelledby="l-hid"><div class="head"><h2 id="l-hid" tabindex="-1">Hidden exercises</h2><button class="x" data-a="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<p class="sub" id="hidsay" role="status"></p><ul id="hid"></ul><div class="pad"><button class="cta quiet" id="all" data-a="all">Show all of them</button></div></dialog>
+<dialog id="p-save" aria-labelledby="l-save"><div class="head"><h2 id="l-save" tabindex="-1">Back up</h2><button class="x" data-a="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<!--[claude]--><p class="sub">Copies your log and settings. Then open the other copy of this app, tap Restore in Settings, and paste.</p>
+<div class="pad"><button class="cta" data-a="copy">Copy</button></div><!--[/]--><!--[web]--><p class="sub">Puts your log and settings in one file. Keep it somewhere safe, such as iCloud Drive.</p>
+<div class="pad"><button class="cta" data-a="file">Save a file</button><button class="cta quiet" data-a="copy">Copy as text</button></div><!--[/]--></dialog>
+<dialog id="p-load" aria-labelledby="l-load"><div class="head"><h2 id="l-load" tabindex="-1">Restore</h2><button class="x" data-a="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<p class="sub">Adds the workouts in a backup to this log and uses its settings. No workouts are removed.</p>
+<div class="pad"><textarea id="paste" aria-label="Paste the backup here" placeholder="Paste the backup here" autocomplete="off" autocapitalize="off" spellcheck="false"<!--[web]--> hidden<!--[/]-->></textarea>
+<!--[web]--><button class="cta" data-a="paste">Paste a copied backup</button><!--[/]--><label class="cta quiet pick-file">Choose a file<input type="file" id="pick-file" accept=".json,.txt,application/json,text/plain"></label><p class="say" role="status"></p></div></dialog>
+<!--[web]--><dialog id="p-home" aria-labelledby="l-home"><div class="head"><h2 id="l-home" tabindex="-1">Add to your Home Screen</h2><button class="x" data-a="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="pad"><ol class="steps">
+<li>In Safari, tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M8 10H5v11h14V10h-3"/></svg>. If you don’t see it, tap the three dots first.</li>
+<li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+<li>Open Muscle Museum from its new icon and log your workouts there. What you log in Safari stays in Safari.</li></ol>
+<p class="hint">No such choice? Open this page in Safari first.</p></div></dialog>
+<!--[/]--><dialog id="p-how" aria-labelledby="l-how"><div class="head"><h2 id="l-how" tabindex="-1">How the numbers are worked out</h2><button class="x" data-a="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="pad"><h3>Calories</h3>
+<ul>
+<li>Treadmill: the American College of Sports Medicine’s walking and running equations, from your speed, incline and body weight.</li>
+<li>Rowing and ski machines: <a href="https://www.concept2.com/training/calorie-calculator">Concept2’s formula</a>, from your pace and body weight.</li>
+<li>Stair climber: the height you climbed, counting a floor as 16 steps of 8 inches.</li>
+<li>Bikes with a level: level 10 is read as about 125 watts, then the College’s cycling equation.</li>
+<li>Elliptical and arc trainer: level 5 is read as moderate effort and level 15 as vigorous, using the <a href="https://pacompendium.com/conditioning-exercise/">2024 Compendium of Physical Activities</a>. Spin and air bikes use your own effort score.</li>
+<li>Weight machines: about two minutes a set with rest, plus the energy it takes to move the weight.</li>
+</ul>
+<p>These are total calories, including what your body burns at rest. Expect them to land near what a gym console shows, not to match it.</p>
+<h3>Muscle</h3>
+<p>No app can measure the muscle from one workout. This is an estimate of what the session adds over the next few days if you eat enough protein and sleep well. It uses the size of the muscles the machine works, your body, your experience, and the weight you moved: pounds × sets × reps.</p>
+<p>It is set so that a man in his first year, training his full body three times a week for ten weeks, gains 3.4 lb. That is the average across <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7068252/">111 studies of men doing weight training</a> (Benito and colleagues, 2020). Doubling the work in a day adds about 40% more, not double. Cardio adds little: the least on flat runs, the most on bikes, stairs, rowers and steep inclines.</p>
+<p>So read the calories as a good ballpark, and the muscle as a rough guide that means more over a month than over a day.</p></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script id="model">
+@@MODEL@@
+</script>
+<script id="app">
+@@APP@@
+</script>
+</body>
+</html>
